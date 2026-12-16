@@ -1,15 +1,15 @@
 # MyEnglishJourney - Development Plan
 
-**1. Objetivo del proyecto**
+## 1. Objetivo del proyecto
 
-Desarrollar una aplicacion web para aprender inglés mediante lecciones estructuradas, ejercicios interactivos y seguimiento del progreso.
+Desarrollar una aplicación web para aprender inglés mediante lecciones estructuradas, ejercicios interactivos y seguimiento del progreso.
 
-El desarrollo se realizará de forma incremental, aplicacion buenas prácticas de programación, arquitectura frontend y testing automatizado. 
+El desarrollo se realizará de forma incremental, aplicando buenas prácticas de programación, arquitectura frontend y testing automatizado.
 
-**2.Tecnologías**
+## 2. Tecnologías
 
 - React
-- Javascript
+- JavaScript
 - Vite
 - CSS
 - React Router
@@ -18,93 +18,129 @@ El desarrollo se realizará de forma incremental, aplicacion buenas prácticas d
 - React Testing Library
 - Playwright
 
-**3.Fases de desarrollo**
+Las dependencias se instalan en la fase donde se necesitan, no antes (ver regla 2).
 
-#### Fase 1: Preparacion del proyecto
-- Crear el proyecto React utilizando Vite.
-- Instalar las dependencias iniciales.
-- Configurar Git y crear el repositorio.
-- Ejecutar el proyecto localmente.
-- Comprender la estructura inicial de React y Vite.
+## 3. Fases de desarrollo
 
-Criterio de finalizacion: La aplicacion React se ejecuta correctamente en el navegador.
+Leyenda: `[x]` completado, `[ ]` pendiente.
 
-#### Fase 2: Arquitectura frontend
-- Definir la estructura de carpetas.
-- Aplicar Feature-Based Architecture.
-- Crear componentes reutilizables.
-- Separar páginas, funcionalidades y servicios.
-- Comprender la responsabilidad de cada módulo.
+### Fase 1: Preparación del proyecto
+- [x] Crear el proyecto React utilizando Vite.
+- [x] Instalar las dependencias iniciales.
+- [x] Configurar Git y crear el repositorio.
+- [x] Ejecutar el proyecto localmente.
+- [x] Comprender la estructura inicial de React y Vite.
 
-#### Fase 3: Dashboard
-- Crear la pantalla principal.
-- Mostrar un mensaje de bienvenida.
-- Mostrar el objetivo diario de estudio.
-- Mostrar el acceso al curso de ingles.
-- Crear navegación entre pantallas.
+Criterio de finalización: `npm run dev` levanta la aplicación en el navegador y `npm run build` termina sin errores.
 
-#### Fase 4: Módulo de lecciones
-- Crear el listado de lecciones.
-- Mostrar el objetivo de cada lección.
-- Mostrar explicaciones gramaticales.
-- Mostrar ejemplos en inglés con traducciones al español.
-- Organizar el contenido en archivos de datos.
+**Estado: completada.**
 
-Criterio de finalización: El usuario puede abrir una elección y estudiar su contenido.
+### Fase 2: Arquitectura frontend y base de testing
+- [x] Definir la estructura de carpetas (documentada en la sección 6 del `README.md`).
+- [x] Aplicar Feature-Based Architecture (reglas de dependencia en el `README.md`).
+- [x] Limpiar la plantilla demo de Vite y mover `App.jsx` a `src/app/`.
+- [ ] Crear las carpetas de la estructura (con `.gitkeep` donde estén vacías).
+- [ ] Crear componentes reutilizables básicos en `components/ui/` y `components/layout/`.
+- [ ] Separar páginas, funcionalidades y servicios.
+- [ ] Configurar Vitest y React Testing Library, con una primera prueba de ejemplo.
+- [ ] Añadir el script `npm test`.
+- [ ] Comprender la responsabilidad de cada módulo.
 
-#### Fase 5: Módulo de ejercicios
-- Crear ejercicios interactivos.
-- Implementar selección y envío de respuestas.
-- Validar respuestas correctas e incorrectas.
-- Mostrar explicaciones de los errores.
-- Calcular la puntuación.
-- Permitir volver a intentar los ejercicios.
+Criterio de finalización: la estructura está creada y documentada, y `npm run build`, `npm run lint` y `npm test` terminan sin errores.
 
-Criterio de finalización: El usuario puede completar ejercicios y recibir retroalimentación.
+**Estado: en curso.**
 
-#### Fase 6: Seguimiento del progreso
-- Guardar resultados de las lecciones.
-- Registrar el tiempo de estudio.
-- Guardar el progreso utilizando LocalStorage.
-- Recuperar los datos al volver a abrir la aplicación.
-- Mostrar el avance en el dashboard.
+### Fase 3: Dashboard
+- [ ] Instalar y configurar React Router.
+- [ ] Crear la pantalla principal.
+- [ ] Mostrar un mensaje de bienvenida.
+- [ ] Mostrar el objetivo diario de estudio (con datos fijos de ejemplo; los datos reales llegan en la Fase 6).
+- [ ] Mostrar el acceso al curso de inglés.
+- [ ] Crear navegación entre pantallas.
+- [ ] Diseño responsive (se usará principalmente desde el móvil) y accesible: HTML semántico, navegación por teclado y contraste suficiente.
+- [ ] Pruebas de los componentes del dashboard y de la navegación.
 
-Criterio de finalización: El progreos se conserva después de recargar la aplicación.
+Criterio de finalización: el usuario ve el dashboard y puede navegar entre las pantallas existentes; las pruebas pasan.
 
-#### Fase 7: Testing automatizado
-- Configurar Vitest.
-- Configurar React Testing Library.
-- Crear pruebas para componentes.
-- Probar eventos e interacciones.
-- Probar lógica de validación de ejercicios.
-- Probar el almacenamiento del progreso.
-- Configurar Playwright.
-- Crear pruebas E2E de los flujos principales.
+### Fase 4: Módulo de lecciones
+- [ ] Definir el contenido del MVP: 2 o 3 lecciones (por ejemplo, Fundamentos del inglés, Presente simple y Pasado simple) y el formato de datos de una lección (objetivo, explicación, ejemplos).
+- [ ] Organizar el contenido en archivos de datos dentro de `features/lessons/data/`.
+- [ ] Crear el listado de lecciones.
+- [ ] Mostrar el objetivo de cada lección.
+- [ ] Mostrar explicaciones gramaticales.
+- [ ] Mostrar ejemplos en inglés con traducciones al español.
+- [ ] Pruebas del listado y del detalle de lección.
 
-Criterio de finalización: Las funcionalidades principales cuentan con pruebas automatizadas y estas se ejecutan correctamente.
+Criterio de finalización: el usuario puede abrir una lección y estudiar su contenido; las pruebas pasan.
 
-#### Fase 8: Funcionalidades futuras
-- Incorporar vocabulario.
-- Incorporar listening.
-- Incorporar speaking.
-- Incorporar conversaciones.
+### Fase 5: Módulo de ejercicios
+Alcance del MVP: dos tipos de ejercicio, **opción múltiple** y **completar huecos**. Otros tipos (ordenar palabras, etc.) quedan para después.
 
-### 4. Metodología de trabajo
+- [ ] Definir el formato de datos de un ejercicio (enunciado, opciones o respuesta esperada, explicación del error).
+- [ ] Crear los ejercicios interactivos de los dos tipos.
+- [ ] Implementar selección y envío de respuestas.
+- [ ] Validar respuestas correctas e incorrectas (lógica pura en `features/exercises/utils/`).
+- [ ] Mostrar explicaciones de los errores.
+- [ ] Calcular la puntuación.
+- [ ] Permitir volver a intentar los ejercicios.
+- [ ] Pruebas de la lógica de validación, de la puntuación y de la interacción del usuario.
+
+Criterio de finalización: el usuario puede completar los ejercicios de una lección y recibir retroalimentación; las pruebas pasan.
+
+### Fase 6: Seguimiento del progreso
+Esta fase tiene dos partes: primero el almacenamiento y después su visualización.
+
+- [ ] Guardar resultados de las lecciones.
+- [ ] Registrar el tiempo de estudio.
+- [ ] Guardar el progreso utilizando LocalStorage (a través de un servicio en `services/`).
+- [ ] Recuperar los datos al volver a abrir la aplicación.
+- [ ] Mostrar el avance en el dashboard, reemplazando los datos de ejemplo de la Fase 3.
+- [ ] Pruebas del servicio de almacenamiento y de la visualización del avance.
+
+Criterio de finalización: el progreso se conserva después de recargar la aplicación; las pruebas pasan.
+
+### Fase 7: Pruebas end-to-end y cobertura
+Las pruebas unitarias y de componentes se escriben en cada fase. Esta fase se centra en el E2E y en revisar la cobertura.
+
+- [ ] Configurar Playwright.
+- [ ] Crear pruebas E2E de los flujos principales: abrir una lección, completar ejercicios y comprobar que el progreso persiste tras recargar.
+- [ ] Revisar la cobertura de las pruebas existentes y completar los huecos.
+
+Criterio de finalización: `npm test` y `npx playwright test` terminan sin fallos, y `npm run lint` y `npm run build` terminan sin errores.
+
+### Fase 8: Funcionalidades futuras
+- [ ] Incorporar vocabulario.
+- [ ] Incorporar listening.
+- [ ] Incorporar speaking.
+- [ ] Incorporar conversaciones.
+
+## 4. Metodología de trabajo
 - Desarrollar una funcionalidad a la vez.
 - Comprender los conceptos antes de implementarlos.
-- Crear pruebas para verificar el comportamiento.
+- Crear pruebas para verificar el comportamiento, junto con cada funcionalidad.
 - Utilizar Git para registrar los cambios.
-- Documentar las decisiones técnicas importantes.
+- Documentar las decisiones técnicas importantes (ver sección 7).
 - Utilizar herramientas de IA como asistentes, sin depender de ellas para comprender el código.
 
-### 5. Reglas del proyecto
+## 5. Reglas del proyecto
 1. No avanzar a una nueva funcionalidad sin verificar la anterior.
 2. Evitar agregar dependencias innecesarias.
 3. Mantener el código organizado y reutilizable.
-4. Priorizar una primera version funcional antes de incorporar funcionalidades avanzadas.
+4. Priorizar una primera versión funcional antes de incorporar funcionalidades avanzadas.
 5. Aprender y documentar los conceptos aplicados durante el desarrollo.
+6. Cuidar la accesibilidad y el diseño responsive desde el primer componente.
 
-### 6. Estado Actual
-Estado: Planificación.
-Próximo objetivo: Completar la Fase 1 - Preparación del proyecto.
+## 6. Estado actual
+Estado: Fase 1 completada. Fase 2 en curso.
+Próximo objetivo: terminar la Fase 2 (crear las carpetas, los componentes reutilizables y configurar Vitest con React Testing Library).
 
+## 7. Decisiones técnicas
+
+| Decisión | Motivo |
+|---|---|
+| Feature-Based Architecture, con `data/` dentro de cada feature | El contenido vive junto a quien lo usa. La estructura completa está en la sección 6 del `README.md`. |
+| Las features no se importan entre sí | Evita acoplamiento; la composición se hace en `pages/` y `app/`. |
+| Vitest y React Testing Library desde la Fase 2 | Permiten cumplir la metodología de probar cada funcionalidad al crearla. |
+| Playwright se mantiene para las pruebas E2E | Se conserva como objetivo de aprendizaje, aunque supone una dependencia adicional (regla 2). Se instala solo en la Fase 7. |
+| React Router se instala en la Fase 3 | Es cuando aparece la primera necesidad de navegación. |
+| MVP con dos tipos de ejercicio | Acota el alcance de la Fase 5. |

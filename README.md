@@ -67,31 +67,34 @@ Cada lección tendrá las siguientes etapas:
 
 Se utilizará una arquitectura basada en funcionalidades (Feature-Based Architecture) para organizar el código según las responsabilidades de cada módulo.
 
-Estructura inicial propuesta:
+Estructura propuesta (`frontend/src/`):
 
-`código`
-
+```
 src/
-
+├── app/                    # Configuración global: App, rutas, providers
+├── assets/                 # Imágenes e íconos
 ├── components/
-
+│   ├── ui/                 # Componentes reutilizables sin lógica de dominio
+│   └── layout/             # Header, navegación, estructura de pantalla
 ├── features/
+│   ├── dashboard/          # Bienvenida, objetivo diario, resumen de avance
+│   ├── lessons/            # Lecciones, explicaciones, ejemplos y sus datos
+│   ├── exercises/          # Ejercicios, validación y puntuación
+│   └── progress/           # Resultados, tiempo de estudio, LocalStorage
+│       (cada feature: components/, data/, hooks/, utils/, services/, index.js)
+├── pages/                  # Una página por ruta; componen features y layout
+├── services/               # Acceso a recursos compartidos (LocalStorage, API)
+├── hooks/                  # Hooks genéricos reutilizables
+├── utils/                  # Funciones puras compartidas
+├── styles/                 # Estilos y variables globales
+└── main.jsx                # Punto de entrada
+```
 
-│   ├── lessons/
+Reglas de dependencia:
 
-│   ├── exercises/
-
-│   └── progress/
-
-├── pages/
-
-├── services/
-
-├── data/
-
-├── App.jsx
-
-└── main.jsx
+- Las features no se importan entre sí directamente.
+- `components/` y `services/` no importan de `features/`.
+- `pages/` y `app/` pueden importar de cualquier capa.
 
 Esta estructura podrá evolucionar conforme se incorporen nuevas funcionalidades.
 
