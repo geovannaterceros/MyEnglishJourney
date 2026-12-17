@@ -1,0 +1,7 @@
+.text {
+  color: var(--color-text-muted);
+}
+
+.actions {
+  margin-top: var(--space-md);
+}

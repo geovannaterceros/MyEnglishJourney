@@ -1,0 +1,15 @@
+.header {
+  padding: var(--space-md) var(--space-lg);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.brand {
+  font-size: var(--font-size-lg);
+}
+
+.main {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: var(--space-lg);
+}
