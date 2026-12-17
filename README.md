@@ -72,7 +72,8 @@ Estructura propuesta (`frontend/src/`):
 ```
 src/
 ├── app/                    # Configuración global: App, rutas, providers
-├── assets/                 # Imágenes e íconos
+├── assets/                 # Imágenes e íconos (se crea cuando haga falta)
+├── test/                   # Configuración de Vitest (setup.js)
 ├── components/
 │   ├── ui/                 # Componentes reutilizables sin lógica de dominio
 │   └── layout/             # Header, navegación, estructura de pantalla
@@ -103,7 +104,7 @@ Esta estructura podrá evolucionar conforme se incorporen nuevas funcionalidades
 #### Fronted
 - React
 - HTML5
-- CSS3
+- CSS3 (CSS Modules + variables CSS globales)
 - JavaScript
 - LocalStorage
 - React Router

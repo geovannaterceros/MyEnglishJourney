@@ -11,7 +11,7 @@ El desarrollo se realizará de forma incremental, aplicando buenas prácticas de
 - React
 - JavaScript
 - Vite
-- CSS
+- CSS Modules
 - React Router
 - LocalStorage
 - Vitest
@@ -39,16 +39,18 @@ Criterio de finalización: `npm run dev` levanta la aplicación en el navegador 
 - [x] Definir la estructura de carpetas (documentada en la sección 6 del `README.md`).
 - [x] Aplicar Feature-Based Architecture (reglas de dependencia en el `README.md`).
 - [x] Limpiar la plantilla demo de Vite y mover `App.jsx` a `src/app/`.
-- [ ] Crear las carpetas de la estructura (con `.gitkeep` donde estén vacías).
-- [ ] Crear componentes reutilizables básicos en `components/ui/` y `components/layout/`.
-- [ ] Separar páginas, funcionalidades y servicios.
-- [ ] Configurar Vitest y React Testing Library, con una primera prueba de ejemplo.
-- [ ] Añadir el script `npm test`.
-- [ ] Comprender la responsabilidad de cada módulo.
+- [x] Decidir la solución de estilos: CSS Modules, con variables globales en `styles/`.
+- [x] Crear las carpetas necesarias hasta la Fase 3 (`components/ui`, `components/layout`, `pages`, `features/dashboard`, `services`, `styles`). El resto (`lessons`, `exercises`, `progress`, `hooks`, `utils`) se crea en su fase.
+- [x] Configurar el alias `@` → `src` en `vite.config.js`.
+- [x] Crear componentes reutilizables básicos: `Button`, `Card` y `Layout`.
+- [x] Separar páginas, funcionalidades y servicios (`HomePage` → `features/dashboard` → `components/ui`; `services/` queda preparada para la Fase 6).
+- [x] Configurar Vitest y React Testing Library, con pruebas de ejemplo.
+- [x] Añadir los scripts `npm test` y `npm run test:watch`.
+- [ ] Comprender la responsabilidad de cada módulo (tarea personal: explicar con tus palabras el recorrido `HomePage` → `WelcomeMessage` → `Card`).
 
 Criterio de finalización: la estructura está creada y documentada, y `npm run build`, `npm run lint` y `npm test` terminan sin errores.
 
-**Estado: en curso.**
+**Estado: casi completada.** Verificado: `build`, `lint` y `test` (6 pruebas) sin errores. Solo falta la tarea personal de comprensión.
 
 ### Fase 3: Dashboard
 - [ ] Instalar y configurar React Router.
@@ -131,8 +133,8 @@ Criterio de finalización: `npm test` y `npx playwright test` terminan sin fallo
 6. Cuidar la accesibilidad y el diseño responsive desde el primer componente.
 
 ## 6. Estado actual
-Estado: Fase 1 completada. Fase 2 en curso.
-Próximo objetivo: terminar la Fase 2 (crear las carpetas, los componentes reutilizables y configurar Vitest con React Testing Library).
+Estado: Fase 1 completada. Fase 2 casi completada (falta la tarea personal de comprensión).
+Próximo objetivo: cerrar la Fase 2 y empezar la Fase 3 (Dashboard y React Router).
 
 ## 7. Decisiones técnicas
 
@@ -140,6 +142,8 @@ Próximo objetivo: terminar la Fase 2 (crear las carpetas, los componentes reuti
 |---|---|
 | Feature-Based Architecture, con `data/` dentro de cada feature | El contenido vive junto a quien lo usa. La estructura completa está en la sección 6 del `README.md`. |
 | Las features no se importan entre sí | Evita acoplamiento; la composición se hace en `pages/` y `app/`. |
+| CSS Modules para los estilos, con variables CSS globales en `styles/` | Viene incluido en Vite (sin dependencias), aísla los estilos por componente y obliga a practicar CSS real. |
+| Alias `@` para `src/` | Evita rutas relativas largas (`../../../`) al anidar features. |
 | Vitest y React Testing Library desde la Fase 2 | Permiten cumplir la metodología de probar cada funcionalidad al crearla. |
 | Playwright se mantiene para las pruebas E2E | Se conserva como objetivo de aprendizaje, aunque supone una dependencia adicional (regla 2). Se instala solo en la Fase 7. |
 | React Router se instala en la Fase 3 | Es cuando aparece la primera necesidad de navegación. |
